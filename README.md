@@ -1,9 +1,9 @@
 # Deep-Reinforcement-Learning-Based-Control-for-Ship-Navigation
 
-Achieves path following of an autonomous surface vessel (ASV) with a Deep Q-Network (DQN) agent. This code uses reinforcement learning to train an agent to control the rudder angle of the Kriso Container Ship (KCS) to achieve waypoint tracking the presence of calm waters and in the presence of winds
+Achieves path following of an autonomous surface vessel (ASV) with a Deep Q-Network (DQN) agent. This code uses reinforcement learning to train an agent to control the rudder angle of the Kriso Container Ship (KCS) to achieve waypoint tracking in calm water and in the presence of wind.
 
 # Why the project is useful?
-A majority of marine accidents that occur can be attributed to errors in human decisions. Through automation, the occurrence of such incidents can be minimized. Therefore, automation in the marine industry has been receiving increased attention in the recent years. This work investigates the automation of the path following action of a ship. A deep Q-learning approach is proposed to solve the path-following problem of a ship. This method comes under the broader area of deep reinforcement learning (DRL) and is well suited for such tasks, as it can learn to take optimal decisions through sufficient experience. This algorithm also balances the exploration and the exploitation schemes of an agent operating in an environment. A three-degree-of-freedom (3-DOF) dynamic model is adopted to describe the ship’s motion. The Krisco container ship (KCS) is chosen for this study as it is a benchmark hull that is used in several studies and its hydrodynamic coefficients are readily available for numerical modeling. Numerical simulations for the turning circle and zig-zag maneuver tests are performed to verify the accuracy of the proposed dynamic model. A reinforcement learning (RL) agent is trained to interact with this numerical model to achieve waypoint tracking. Finally, wind forces are modelled and the performance of the RL based controller is evaluated in the presence of wind.
+A majority of marine accidents that occur can be attributed to errors in human decisions. Through automation, the occurrence of such incidents can be minimized. Therefore, automation in the marine industry has been receiving increased attention in the recent years. This work investigates the automation of the path following action of a ship. A deep Q-learning approach is proposed to solve the path-following problem of a ship. This method comes under the broader area of deep reinforcement learning (DRL) and is well suited for such tasks, as it can learn to take optimal decisions through sufficient experience. This algorithm also balances the exploration and the exploitation schemes of an agent operating in an environment. A three-degree-of-freedom (3-DOF) dynamic model is adopted to describe the ship’s motion. The KRISO Container Ship (KCS) is chosen for this study as it is a benchmark hull that is used in several studies and its hydrodynamic coefficients are readily available for numerical modeling. Numerical simulations for the turning circle and zig-zag maneuver tests are performed to verify the accuracy of the proposed dynamic model. A reinforcement learning (RL) agent is trained to interact with this numerical model to achieve waypoint tracking. Finally, wind forces are modelled and the performance of the RL based controller is evaluated in the presence of wind.
 
 # What does the project do?
 This repository contains code for implementing reinforcement learning based control for the path following of autonomous ships. The code is trained in a docker container to maintain easy portability.
@@ -29,7 +29,13 @@ Clone the repository to your system
 git clone https://github.com/Shaadalam9/rl_ship_controller.git
 ```
 
-and cd into the src folder. The prompt on the terminal should look as ```.../DQN-ASV-path-follow/src$```
+and cd into the src folder
+
+```commandline
+cd rl_ship_controller/src
+```
+
+The prompt on the terminal should look like ```.../rl_ship_controller/src$```. Inside the container (Step 5) the same folder is mounted at ```~/DQN-ASV-path-follow/src```.
 
 **Step 2:** 
 
@@ -92,6 +98,23 @@ Now the files should be executable inside the docker container
 **kcs folder** 
 
 ```environment.py``` has the python environment description for the path following of KCS. Edit this file to modify the dynamics of the vehicle and how it interacts with the environment. Currently this study uses the 3-DOF MMG model to mimic the dynamics of the KCS vessel in calm waters and in wind. To start a single training run, edit the training hyperparameters in ```hyperparams.py``` execute the file ```dqn_train.py``` inside the docker container. Before starting a training run, ensure that the the model and any plots are getting saved in the correct directories. To test various trajectories including single waypoint tracking, elliptical trajectory and other trajectories in calm water or in wind run ```dqn_test.py``` (make sure to load the correct model). If you want to sequentially train multiple training runs, then set the required hyperparameters in ```batch_train.py``` and execute ```batch_train.py``` inside the docker container.  
+
+# Citation
+If you use this code, please cite the paper that introduced it:
+
+R. Deraj, R. S. Sanjeev Kumar, M. S. Alam, and A. Somayajula, "Deep reinforcement learning based controller for ship navigation," *Ocean Engineering*, vol. 273, p. 113937, 2023. [doi:10.1016/j.oceaneng.2023.113937](https://doi.org/10.1016/j.oceaneng.2023.113937)
+
+```bibtex
+@article{deraj2023deep,
+  title   = {Deep reinforcement learning based controller for ship navigation},
+  author  = {Deraj, Rohit and Sanjeev Kumar, R. S. and Alam, Md Shadab and Somayajula, Abhilash},
+  journal = {Ocean Engineering},
+  volume  = {273},
+  pages   = {113937},
+  year    = {2023},
+  doi     = {10.1016/j.oceaneng.2023.113937}
+}
+```
 
 # Where can you get help with your project?
 Help on this project can be sought by emailing R S Sanjeev Kumar at `sanjeevrs2000@gmail.com` or Md Shadab Alam at `md_shadab_alam@outlook.com` or the supervisor Abhilash Somayajula at `abhilash@iitm.ac.in`. For any proposed updates to the codes please raise a pull request.
